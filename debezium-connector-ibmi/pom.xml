@@ -2,7 +2,7 @@
     <parent>
         <groupId>io.debezium</groupId>
         <artifactId>debezium-connector-reactor-ibmi</artifactId>
-        <version>3.7.1.Final</version>
+        <version>3.7.1.Final_FNZ1</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -15,7 +15,7 @@
             <dependency>
                 <groupId>io.debezium</groupId>
                 <artifactId>debezium-parent</artifactId>
-                <version>${version.debezium}</version>
+                <version>3.7.1.Final</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -88,7 +88,7 @@
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-launcher</artifactId>
             <scope>test</scope>
-        </dependency>    
+        </dependency>
         <dependency>
             <groupId>io.confluent</groupId>
             <artifactId>kafka-connect-avro-converter</artifactId>

@@ -9,7 +9,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>debezium-connector-reactor-ibmi</artifactId>
-    <version>3.7.1.Final</version>
+    <version>3.7.1.Final_FNZ1</version>
     <packaging>pom</packaging>
     <name>Debezium Connector Reactor for IBM iSeries Db2</name>
 
@@ -52,6 +52,14 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Overrides debezium-parent's import, which uses ${project.version} -->
+            <dependency>
+                <groupId>io.debezium</groupId>
+                <artifactId>debezium-bom</artifactId>
+                <version>3.7.1.Final</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>net.sf.jt400</groupId>
                 <artifactId>jt400</artifactId>
@@ -61,6 +69,42 @@
     </dependencyManagement>
 
     <build>
+        <plugins>
+            <!-- Upstream qa plugins depend on artifacts versioned ${project.version}, which don't exist for _FNZ versions -->
+            <plugin>
+                <groupId>net.revelc.code.formatter</groupId>
+                <artifactId>formatter-maven-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>io.debezium</groupId>
+                        <artifactId>debezium-ide-configs</artifactId>
+                        <version>3.7.1.Final</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>io.debezium</groupId>
+                        <artifactId>debezium-checkstyle</artifactId>
+                        <version>3.7.1.Final</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.revapi</groupId>
+                <artifactId>revapi-maven-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>io.debezium</groupId>
+                        <artifactId>debezium-revapi</artifactId>
+                        <version>3.7.1.Final</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
         <resources>
             <!-- Apply the properties set in the POM to the resource files -->
             <resource>
