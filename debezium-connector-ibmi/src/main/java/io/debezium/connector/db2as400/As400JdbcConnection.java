@@ -109,6 +109,11 @@ public class As400JdbcConnection extends JdbcConnection implements Connect<Conne
         return this.connectionString(URL_PATTERN);
     }
 
+    @Override
+    public Optional<Boolean> nullsSortLast() {
+        return Optional.of(true);
+    }
+
     public List<FileFilter> shortIncludes(String schema, String includes) {
         if (includes == null || includes.isBlank()) {
             return Collections.<FileFilter> emptyList();
